@@ -1,0 +1,31 @@
+// TKTPlastic base primary variables
+// Bundled in web._assets_primary_variables (loads BEFORE Bootstrap compiles)
+
+/* --- Core Brand Assets --- */
+$o-community-color: #DC2F1A;
+$o-enterprise-color: $o-community-color;
+$o-enterprise-action-color: #7B68EE;
+
+$o-brand-odoo: $o-community-color;
+$o-brand-primary: $o-community-color;
+
+$o-brand-secondary: #FF69B4;
+
+$o-action: $o-brand-primary;
+
+/* --- SOLID FUNCTIONAL STATES (Darkened for White Text) --- */
+$o-success: #3CB371;
+$o-info:    #1E90FF;
+$o-warning: #DAA520;
+$o-danger: #FF6347;
+
+/* Fine-tune contextual text colors */
+$o-theme-text-colors: (
+  "success": darken($o-success, 15%),
+  "info": darken($o-info, 15%),
+  "warning": darken($o-info, 15%),
+  "danger": darken($o-info, 15%),
+);
+
+$o-main-favorite-color: #FF69B4;
+$o-main-code-color: #7B68EE;

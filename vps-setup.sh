@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # TKTErp - VPS Provisioning Script for AlmaLinux
-# This script handles the initial setup required to run Odoo 19 with Podman.
+# This script handles the initial setup required to run Odoo 18 with Podman.
 
 set -e
 
@@ -25,17 +25,17 @@ sudo firewall-cmd --reload
 
 # 4. Create Project Structure
 echo "Creating project directories..."
-mkdir -p ~/projects/tkterp/tkterp_addons
-mkdir -p ~/projects/tkterp/tkterp-db-data
-mkdir -p ~/projects/tkterp/tkterp-data
+mkdir -p ~/projects/tkterp/addons
+mkdir -p ~/projects/tkterp/volumes/db
+mkdir -p ~/projects/tkterp/volumes/odoo
 mkdir -p ~/projects/tkterp/nginx/html
-mkdir -p ~/projects/tkterp/nginx/maintenance
+mkdir -p ~/projects/tkterp/nginx/flags
 
 # Set permissions
-chmod -R 777 ~/projects/tkterp/tkterp-db-data
-chmod -R 777 ~/projects/tkterp/tkterp-data
-chmod -R 777 ~/projects/tkterp/tkterp_addons
-chmod -R 777 ~/projects/tkterp/nginx/maintenance
+chmod -R 777 ~/projects/tkterp/volumes/db
+chmod -R 777 ~/projects/tkterp/volumes/odoo
+chmod -R 777 ~/projects/tkterp/addons
+chmod -R 777 ~/projects/tkterp/nginx/flags
 
 # 5. Setup systemd directory
 echo "Creating systemd Quadlet directory..."

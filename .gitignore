@@ -2,14 +2,16 @@
 .env
 
 # Podman Data (Local persistence)
-tkterp-db-data/
-tkterp-data/
+volumes/
+
+# LSP reference packages (symlink to container)
+py-pkgs/
 
 # Odoo Configuration (generated from odoo.conf.example on deploy)
 odoo.conf
 
-# Python virtual environment (editor LSP)
-.venv/
+# Runtime maintenance flag (created by deploy/module updates)
+nginx/flags/
 
 # Python/Odoo standard ignores
 __pycache__/
@@ -20,9 +22,6 @@ __pycache__/
 .pydevproject
 .settings/
 *.log
-
-# Kilo/Agent Manager state (auto-generated)
-.kilo/agent-manager.json
 
 # OS generated files
 .DS_Store

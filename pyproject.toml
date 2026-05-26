@@ -1,0 +1,2 @@
+[tool.pyrefly]
+search-path = ["./py-pkgs", "./refs/odoo", "./refs/oca-web", "./addons"]

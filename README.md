@@ -1,22 +1,22 @@
 # TKTErp - ERP Solution for TKTPlastic
 
-This project is a customized Odoo 19 environment for **TKTPlastic**, designed for local development with `podman-compose` and deployment to a VPS via Podman Quadlets + GitHub Actions.
+This project is a customized Odoo 18 environment for **TKTPlastic**, designed for local development with `podman-compose` and deployment to a VPS via Podman Quadlets + GitHub Actions.
 
 ## Quickstart
 
 ```bash
-./dev-setup.sh
+./dev-up.sh
 ```
 
-Then visit [http://localhost:8080](http://localhost:8080) (admin password: `devadmin`).
+Then visit [http://localhost:8069](http://localhost:8069) (admin password: `devodoo`).
 
 ## Project Structure
 
-- `tkterp-app.container` / `tkterp-db.container` / `tkterp-proxy.container`: Podman Quadlet definitions (used in production).
+- `tkterp-app.container` / `tkterp-db.container`: Podman Quadlet definitions (used in production).
 - `tkterp-net.network`: Private network for container communication.
 - `compose.yaml`: Docker Compose equivalent for local development.
-- `tkterp_addons/`: Directory for custom Odoo modules.
-- `tkterp-db-data/` & `tkterp-data/`: (Ignored) Local persistence for PostgreSQL and Odoo filestore.
+- `addons/`: Directory for custom Odoo modules.
+- `volumes/db/` & `volumes/odoo/`: (Ignored) Local persistence for PostgreSQL and Odoo filestore.
 - `odoo.conf.example`: Odoo config template (tracked in git). Actual `odoo.conf` is generated at deploy/dev time.
 - `.env`: (Ignored) Secret environment variables.
 - `nginx/`: Nginx reverse proxy config for production.

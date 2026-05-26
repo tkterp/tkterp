@@ -1,6 +1,28 @@
+; vim:ft=ini
 [options]
-addons_path = /mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
+addons_path = /mnt/extra-addons,/mnt/oca-web-addons,/usr/lib/python3/dist-packages/odoo/addons
 data_dir = /var/lib/odoo
-# DB connection settings are handled by Env Vars (HOST, USER, PASSWORD) via entrypoint
-# This value is replaced at deploy time via GitHub Actions + .env secret
+
+; --- Worker Configuration ---
+proxy_mode = True
+workers = 4
+gevent_port = 8072
+
+; --- Memory & Time Resource Limits (Per Worker) ---
+; Soft limit: 640MB per worker (4 * 640MB = ~2.5GB total Max)
+limit_memory_soft = 671088640
+
+; Hard limit: 768MB per worker (Strict kill point)
+limit_memory_hard = 805306368
+
+; Max requests a worker processes before recycling (prevents memory leaks)
+limit_request = 8192
+
+; Prevent long-running rogue queries or reports from hanging the server
+limit_time_cpu = 120
+limit_time_real = 240
+limit_time_real_cron = -1
+
+; DB connection settings are handled by Env Vars (HOST, USER, PASSWORD) via entrypoint
+; This value is replaced at deploy time via GitHub Actions + .env secret
 admin_passwd = __ADMIN_PASSWORD__

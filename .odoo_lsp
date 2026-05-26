@@ -1,0 +1,5 @@
+{
+  "module": {
+    "roots": ["./refs/odoo/odoo/addons", "./refs/oca-web", "./addons"]
+  }
+}

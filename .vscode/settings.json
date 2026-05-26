@@ -2,8 +2,10 @@
   "files.associations": {
     "odoo.conf.*": "ini"
   },
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python.analysis.extraPaths": [
-    "${workspaceFolder}/refs/odoo"
+    "${workspaceFolder}/refs/odoo",
+    "${workspaceFolder}/refs/oca-web",
+    "${workspaceFolder}/addons",
+    "${workspaceFolder}/py-pkgs"
   ]
 }

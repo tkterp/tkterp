@@ -1,0 +1,7 @@
+<odoo>
+    <template id="webclient_bootstrap_extend" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute name="content">#DC2F1A</attribute>
+        </xpath>
+    </template>
+</odoo>

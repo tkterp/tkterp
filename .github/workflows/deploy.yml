@@ -55,8 +55,8 @@ jobs:
             podman build -t localhost/tkterp-odoo:18.0 ./docker/odoo
 
             # 6. Ensure data directories exist with correct permissions
-            mkdir -p tkterp-db-data tkterp-data tkterp_addons nginx/html nginx/maintenance
-            chmod -R 777 tkterp-db-data tkterp-data tkterp_addons nginx/maintenance
+            mkdir -p volumes/db volumes/odoo addons nginx/html nginx/flags
+            chmod -R 777 volumes/db volumes/odoo addons nginx/flags
 
             # 7. Link Quadlets to systemd (User mode)
             mkdir -p ~/.config/containers/systemd
@@ -64,14 +64,14 @@ jobs:
             ln -sf $(pwd)/*.network ~/.config/containers/systemd/
 
             # 8. Enable Maintenance Mode
-            touch nginx/maintenance/MAINTENANCE_MODE
+            touch nginx/flags/MAINTENANCE_MODE
 
             # 9. Reload and Restart
             systemctl --user daemon-reload
-            systemctl --user restart tkterp-app.service tkterp-proxy.service
+            systemctl --user restart tkterp-app.service
 
-            # 10. Wait for Odoo to start (optional but recommended)
-            # sleep 5 
+            # 10. Wait for Odoo to start
+            sleep 10
 
             # 11. Disable Maintenance Mode
-            rm -f nginx/maintenance/MAINTENANCE_MODE
+            rm -f nginx/flags/MAINTENANCE_MODE

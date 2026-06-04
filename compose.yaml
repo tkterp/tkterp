@@ -21,7 +21,6 @@ services:
     volumes:
       - ./odoo.conf:/etc/odoo/odoo.conf:Z
       - ./addons:/mnt/extra-addons:Z
-      - ./refs/oca-web:/mnt/oca-web-addons:Z
       - ./scripts:/scripts:Z
       - ./volumes/odoo:/var/lib/odoo:U,Z
     depends_on:

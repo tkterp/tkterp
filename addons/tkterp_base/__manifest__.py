@@ -5,8 +5,6 @@
     'summary': 'Base module for TKTPlastic customizations',
     'depends': [
         'base',
-        'web_responsive',
-        'web_no_bubble',
     ],
     'data': [
         'security/ir.model.access.csv',

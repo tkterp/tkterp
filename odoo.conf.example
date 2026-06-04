@@ -1,6 +1,6 @@
 ; vim:ft=ini
 [options]
-addons_path = /mnt/extra-addons,/mnt/oca-web-addons,/usr/lib/python3/dist-packages/odoo/addons
+addons_path = /mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons
 data_dir = /var/lib/odoo
 
 ; --- Worker Configuration ---

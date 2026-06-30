@@ -1,10 +1,11 @@
 {
-    'name': 'TKTPlastic Base',
-    'version': '1.0',
-    'category': 'Sales',
-    'summary': 'Base module for TKTPlastic customizations',
+    'name': 'TKTPlastic Core',
+    'version': '19.0.1.0.0',
+    'summary': 'Core customizations for TKTPlastic',
     'depends': [
         'base',
+        'web',
+        'l10n_vn',
     ],
     'data': [
         'security/ir.model.access.csv',
@@ -12,16 +13,15 @@
     ],
     'assets': {
         'web._assets_primary_variables': [
-            ('prepend', 'tkterp_base/static/src/scss/primary_variables.scss'),
+            ('prepend', 'tkterp_core/static/scss/primary_variables.scss'),
         ],
         'web.assets_backend': [
-            'tkterp_base/static/src/scss/style.scss',
+            'tkterp_core/static/scss/style.scss',
         ],
         'web.assets_frontend': [
-            'tkterp_base/static/src/scss/style.scss',
+            'tkterp_core/static/scss/style.scss',
         ],
     },
-    'post_init_hook': 'post_init_hook',
     'installable': True,
     'application': False,
     'auto_install': False,

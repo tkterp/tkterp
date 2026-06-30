@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <function model="res.lang" name="action_unarchive">
+            <value eval="[ref('base.lang_vi_VN')]"/>
+        </function>
+
+        <function model="res.partner" name="write">
+            <value eval="[ref('base.main_partner')]"/>
+            <value eval="{
+                    'name': 'Công Ty Cổ Phần Bao Bì Nhựa TKT Việt Nam',
+                    'phone': '+84 274 3800 811',
+                    'email': 'info@plastic.com',
+                    'website': 'www.tktplastic.com',
+                    'street': 'Thừa đất số 623, tờ bản đồ số 59, đường tự mở, khu phố 7',
+                    'city': 'Phường Tân Uyên',
+                    'state_id': ref('base.state_vn_VN-SG'),
+                    'country_id': ref('base.vn'),
+                    'zip': '75419',
+                    }"/>
+        </function>
+
+        <function model="res.company" name="_onchange_country_id">
+            <value eval="[ref('base.main_company')]"/>
+        </function>
+
+        <function model="res.partner" name="write">
+            <value eval="[ref('base.main_partner'), ref('base.partner_root')]"/>
+            <value eval="{'lang': 'vi_VN'}"/>
+        </function>
+
+        <function model="account.chart.template" name="try_loading">
+            <value eval="[]"/>
+            <value>vn</value>
+            <value model="res.company" eval="obj().env.ref('base.main_company')"/>
+        </function>
+    </data>
+</odoo>

@@ -1,10 +1,10 @@
 {
     'name': 'TKTPlastic App',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'TKTPlastic',
     'summary': 'Meta-module for all TKTPlastic customizations',
     'depends': [
-        'tkterp_base',
+        'tkterp_core',
         'tkterp_sale_management',
         'tkterp_purchase',
         'tkterp_stock',

@@ -23,8 +23,8 @@ $o-danger: #FF6347;
 $o-theme-text-colors: (
   "success": darken($o-success, 15%),
   "info": darken($o-info, 15%),
-  "warning": darken($o-info, 15%),
-  "danger": darken($o-info, 15%),
+  "warning": darken($o-warning, 15%),
+  "danger": darken($o-danger, 15%),
 );
 
 $o-main-favorite-color: #FF69B4;

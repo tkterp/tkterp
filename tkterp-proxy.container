@@ -9,7 +9,7 @@ ContainerName=tkterp-proxy
 # Host Path mappings:
 Volume=%d/nginx/nginx.conf:/etc/nginx/nginx.conf:ro,Z
 Volume=%d/nginx/html:/usr/share/nginx/html:ro,Z
-Volume=%d/nginx/maintenance:/etc/nginx/maintenance:ro,Z
+Volume=%d/nginx/flags:/etc/nginx/flags:ro,Z
 Network=tkterp-net.network
 # We expose port 80 (HTTP) to the public.
 # Odoo (8069) will now stay private on the internal network.

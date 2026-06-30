@@ -1,8 +1,10 @@
 #!/bin/bash
 set -e
 
-for f in /mnt/extra-addons/*/requirements.txt; do
-    [ -f "$f" ] && pip3 install --break-system-packages -r "$f"
-done
+REQUIREMENTS_PATH="${CUSTOM_REQUIREMENTS_PATH:-/mnt/extra-addons/requirements.txt}"
+
+if [ -f "$REQUIREMENTS_PATH" ]; then
+    pip3 install --break-system-packages -r "$REQUIREMENTS_PATH"
+fi
 
 exec /entrypoint.sh "$@"

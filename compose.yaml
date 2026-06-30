@@ -27,6 +27,11 @@ services:
       - tkterp-db
     networks:
       - tkterp-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8069/web/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   tkterp-proxy:
     image: docker.io/library/nginx:alpine
@@ -38,7 +43,9 @@ services:
       - ./nginx/html:/usr/share/nginx/html:ro,Z
       - ./nginx/flags:/etc/nginx/flags:ro,Z
     depends_on:
-      - tkterp-app
+      tkterp-app:
+        condition: service_started
+        restart: true
     networks:
       - tkterp-net
 

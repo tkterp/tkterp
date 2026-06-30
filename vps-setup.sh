@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # TKTErp - VPS Provisioning Script for AlmaLinux
-# This script handles the initial setup required to run Odoo 18 with Podman.
+# This script handles the initial setup required to run Odoo 19 with Podman.
 
 set -e
 

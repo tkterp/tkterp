@@ -1,6 +1,6 @@
 # TKTErp - ERP Solution for TKTPlastic
 
-This project is a customized Odoo 18 environment for **TKTPlastic**, designed for local development with `podman-compose` and deployment to a VPS via Podman Quadlets + GitHub Actions.
+This project is a customized Odoo 19 environment for **TKTPlastic**, designed for local development with `podman-compose` and deployment to a VPS via Podman Quadlets + GitHub Actions.
 
 ## Quickstart
 

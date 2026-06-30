@@ -10,12 +10,14 @@ _usage() {
     cat <<EOF
 Usage: $(basename "$0") [OPTIONS]
 
-Bring the TKTErp dev environment up.
+Bring the TKTErp dev environment fully up (container build, DB bootstrap).
 
 Options:
-  --quick        Skip LSP venv and DB bootstrap (just start containers)
-  --skip-venv    Skip Python venv creation for LSP
+  --quick        Start containers only (skip DB bootstrap)
   --help         Show this help and exit
+
+For quick cycle (preserves data):
+  podman-compose stop && podman-compose start
 EOF
     exit 0
 }
@@ -40,13 +42,11 @@ ADMIN_PASS="devodoo"
 # ── Flags ────────────────────────────────────────────────────────────────────
 
 QUICK=false
-SKIP_VENV=false
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --help) _usage ;;
         --quick) QUICK=true ;;
-        --skip-venv) SKIP_VENV=true ;;
         *) echo "Unknown option: $1"; _usage ;;
     esac
     shift
@@ -72,10 +72,12 @@ if [ ! -f .env ]; then
         sed -i '' "s/POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$DB_PASS/" .env
         sed -i '' "s/^PASSWORD=.*/PASSWORD=$DB_PASS/" .env
         sed -i '' "s/ADMIN_PASSWORD=.*/ADMIN_PASSWORD=$ADMIN_PASS/" .env
+        sed -i '' "s/ADMIN_LOGIN_PASSWORD=.*/ADMIN_LOGIN_PASSWORD=$ADMIN_PASS/" .env
     else
         sed -i "s/POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$DB_PASS/" .env
         sed -i "s/^PASSWORD=.*/PASSWORD=$DB_PASS/" .env
         sed -i "s/ADMIN_PASSWORD=.*/ADMIN_PASSWORD=$ADMIN_PASS/" .env
+        sed -i "s/ADMIN_LOGIN_PASSWORD=.*/ADMIN_LOGIN_PASSWORD=$ADMIN_PASS/" .env
     fi
     echo "  POSTGRES_PASSWORD / PASSWORD = $DB_PASS"
     echo "  ADMIN_PASSWORD               = $ADMIN_PASS"
@@ -107,7 +109,7 @@ mkdir -p volumes/odoo volumes/db
 # ── Start containers ─────────────────────────────────────────────────────────
 
 echo "Starting containers..."
-podman-compose up -d
+podman-compose up -d --build
 _wait_for_db
 
 # ── Bootstrap database ───────────────────────────────────────────────────────
@@ -120,12 +122,20 @@ DB_EXISTS=$(podman exec tkterp-db psql -U "${POSTGRES_USER:-odoo}" -d postgres -
 if [ "$DB_EXISTS" != "1" ]; then
     echo "Creating database tkterp..."
     podman-compose run --rm tkterp-app odoo -d tkterp \
-        -i tkterp_app --without-demo=all --stop-after-init
+        -i tkterp_app --without-demo --stop-after-init
 fi
 
-echo "Setting admin user password..."
-podman-compose run --rm --entrypoint python3 tkterp-app \
-    /scripts/set_admin_password.py
+echo "Running Odoo setup..."
+podman-compose run --rm -T tkterp-app odoo shell \
+    -d tkterp --no-http \
+    --db_host=tkterp-db \
+    --db_user="$USER" \
+    --db_password="$PASSWORD" <<'PYEOF'
+import sys
+sys.path.insert(0, '/scripts')
+import setup_odoo
+setup_odoo.setup(env)
+PYEOF
 
 podman-compose start tkterp-app
 podman-compose restart tkterp-proxy 2>/dev/null
@@ -145,6 +155,6 @@ podman-compose ps
 echo ""
 echo "TKTErp is ready at http://localhost:8080"
 echo ""
-echo "To stop:  ./dev-down.sh"
-echo "To reset: ./dev-down.sh --reset"
+echo "To stop:  ./dev-down.sh          (full down: wipe data + generated files)"
+echo "To quick: podman-compose stop    (preserves data)"
 echo "To logs:  podman-compose logs -f"
